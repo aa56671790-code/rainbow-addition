@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>알록달록 무지개 덧셈 여행</title>
+<meta name="description" content="초등학교 1학년을 위한 덧셈 연습. 8단계 문제를 풀고 무지개 색을 모아요!">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="알록달록 무지개 덧셈 여행">
+<meta property="og:description" content="초등학교 1학년을 위한 덧셈 연습. 8단계 문제를 풀고 무지개 색을 모아요!">
+<meta property="og:url" content="https://aa56671790-code.github.io/rainbow-addition/">
+<meta property="og:image" content="https://aa56671790-code.github.io/rainbow-addition/og-image.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="알록달록 무지개 덧셈 여행. 답이 8이 되는 덧셈 풍선과 바구니에 탄 강아지.">
+<style>
+*{box-sizing:border-box} :root{color-scheme:light;--ink:#20234a;--muted:#535875;--purple:#5142ae;--line:#dfdff0;--white:#fff}
+body{margin:0;min-height:100vh;background:linear-gradient(145deg,#f2efff,#f9fbff 52%,#e9f8f5);color:var(--ink);font:600 16px/1.5 system-ui,"Malgun Gothic",sans-serif}
+button{font:inherit;color:inherit;cursor:pointer;min-height:48px;border:1px solid var(--line);border-radius:15px;padding:9px 16px;background:white}
+button:hover:not(:disabled){border-color:var(--purple);background:#f1efff}
+button:focus-visible, h1:focus-visible{outline:3px solid #3223a0;outline-offset:3px}
+button:disabled{opacity:.65;cursor:default} [hidden]{display:none!important}
+main{max-width:1120px;margin:auto;padding:22px clamp(14px,4vw,42px) 36px}
+h1,h2,p{margin:0} h1{font-size:clamp(25px,4vw,39px);line-height:1.22;letter-spacing:-.045em}
+.primary{background:var(--purple);border-color:var(--purple);color:white}.primary:hover:not(:disabled){background:#403187}
+.surface{background:white;border:1px solid var(--line);border-radius:24px;box-shadow:0 10px 24px #4239710c}
+.center{text-align:center;padding:clamp(22px,5vw,54px);max-width:710px;margin:clamp(18px,7vh,80px) auto 0}
+.center p{margin:14px 0 22px;color:var(--muted)}
+.welcome{max-width:1000px;margin:clamp(10px,5vh,48px) auto 0;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);overflow:hidden;background:#fffdf8}
+.welcome-copy{align-self:center;padding:clamp(24px,4vw,48px)}
+.welcome h1{font-size:clamp(31px,4.8vw,56px);line-height:1.14;word-break:keep-all}
+.welcome h1 span{display:block;color:#4c3ca0}
+.welcome p{margin:16px 0 24px;color:var(--muted);word-break:keep-all}
+.welcome .actions{justify-content:flex-start}
+.welcome-art{display:block;width:100%;height:auto;max-width:clamp(250px,48vh,420px);justify-self:center;align-self:center}
+.welcome .primary{min-height:56px;padding-inline:24px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.rainbow{width:min(100%,320px);height:auto;display:block;margin:0 auto 24px}
+.top{display:flex;gap:14px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.top button{flex:none}.subtitle{color:var(--muted);margin-top:6px}
+.collection{padding:14px 18px;margin-bottom:16px;display:grid;gap:8px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}.chip{font-size:14px;border-radius:999px;background:#f3f3f9;padding:4px 9px}.chip.earned{background:var(--tint)}
+.stages{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.stage{text-align:left;display:grid;align-content:start;gap:8px;min-height:145px;border-top:5px solid var(--accent);padding:14px;background:linear-gradient(var(--tint),white 88%);box-shadow:0 4px 9px #4239710a}
+.stage strong{font-size:clamp(16px,2vw,20px)}.stage small{color:var(--muted);font-size:14px}
+.play-grid{display:grid;gap:14px;align-items:start}.play-grid:has(#help:not([hidden])){grid-template-columns:minmax(275px,.8fr) minmax(0,1.2fr)}
+.problem{padding:clamp(14px,3vw,28px);text-align:center;max-width:550px;width:100%;justify-self:center}
+.progress{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--muted)}
+.stars{color:#a05b00;letter-spacing:3px;font-size:22px;white-space:nowrap}
+.equation{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.25em;font-size:clamp(30px,5vw,52px);font-weight:800;margin:14px 0 9px;font-variant-numeric:tabular-nums}
+#answer{display:inline-grid;place-items:center;min-width:2em;height:1.35em;border:2px solid #b4a8e9;background:#f7f4ff;border-radius:12px;color:#403187}
+.feedback{min-height:3em;margin:7px 0;color:#5d427e}.feedback.good{color:#246044}
+.keypad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.keypad button{padding:5px;min-height:52px;font-size:22px}.keypad .word{font-size:16px}
+#next{width:100%;margin-top:9px}
+#help{padding:14px;min-width:0}.help-title{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.help-controls{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.help-controls button{padding-inline:10px}
+.model-area{margin-top:10px;padding:10px;border:2px dashed #c8bce9;border-radius:15px;background:#fbf9ff}
+.model-area[data-drop]{transition:background .12s}.model-area.drag-over{background:#e3dcff}
+.pieces{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:6px;min-height:26px}
+.unit,.rod{display:inline-block;vertical-align:middle;border:2px solid #4e51a8;background-color:#c5c9ff;border-radius:4px}
+.unit{width:24px;height:24px}.rod{width:102px;height:19px;background-image:repeating-linear-gradient(to right,transparent 0 9px,#4e51a8 9px 10px)}
+.added{border-color:#a25a18;border-style:dashed;background-color:#ffd19c}.rod.added{background-image:repeating-linear-gradient(to right,transparent 0 9px,#a25a18 9px 10px)}
+.ten-frame{display:grid;grid-template-columns:repeat(5,32px);gap:4px}.cell{height:32px;border:1px solid #a9a0cf;border-radius:5px;display:grid;place-items:center}
+.supply button{touch-action:none;display:grid;place-items:center;padding:6px;min-width:48px}.supply button.rod-button{min-width:118px}
+.ghost{position:fixed;z-index:3;pointer-events:none;transform:translate(-50%,-50%);opacity:.85}
+.caption{color:var(--muted);font-size:14px;margin-top:5px}.model-status{margin-top:9px}.explanation{color:#2f4770}
+.badge{display:inline-block;margin-bottom:13px;padding:6px 14px;border-radius:999px;background:var(--tint,#eee9ff)}
+dialog{width:min(420px,calc(100% - 28px));color:var(--ink);padding:24px}dialog::backdrop{background:#24204280}dialog p{margin:10px 0 18px}
+@media(max-width:780px){.stages{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:670px){.play-grid:has(#help:not([hidden])){grid-template-columns:1fr}#help{grid-row:2}.top{align-items:flex-start}}
+@media(max-width:640px){.welcome{grid-template-columns:1fr;max-width:480px}.welcome-copy{text-align:center}.welcome .actions{justify-content:center}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<dialog id="leave" class="surface" aria-labelledby="leave-title">
+  <h2 id="leave-title">단계 선택으로 돌아갈까요?</h2>
+  <p>지금 풀고 있는 5문제 연습이 끝나요. 완료한 단계는 그대로 남아요.</p>
+  <form method="dialog" class="actions">
+    <button value="stay" autofocus>계속 풀기</button>
+    <button value="leave" class="primary">단계 선택</button>
+  </form>
+</dialog>
+<script>
+'use strict';
+const stages = [
+  ['합이 9 이하', '3 + 5', '빨강', '#c34c61', '#ffedf0'],
+  ['10이 되는 덧셈', '6 + 4', '주황', '#bb692d', '#fff0e3'],
+  ['몇십 + 몇', '20 + 5', '노랑', '#a67914', '#fff5d6'],
+  ['몇십 몇 + 몇', '23 + 4', '초록', '#388165', '#e8f7ec'],
+  ['몇십 + 몇십', '20 + 30', '파랑', '#3a70bd', '#eaf4ff'],
+  ['몇십 몇 + 몇십', '23 + 30', '남색', '#5059a8', '#eeeeff'],
+  ['몇십 몇 + 몇십 몇', '23 + 14', '보라', '#8152a8', '#f5e9ff'],
+  ['종합 복습', '3 + 5, 23 + 14', '', '#6350a0', '#f0eaff']
+];
+const candidates = Array.from({length: 7}, () => []);
+for (let a = 1; a <= 98; a++) {
+  for (let b = 1; a + b <= 99; b++) {
+    const ones = a % 10 + b % 10;
+    const type = a < 10 && b < 10 ? (a + b < 10 ? 0 : a + b === 10 ? 1 : -1)
+      : a < 10 ? -1
+      : a % 10 === 0 ? (b < 10 ? 2 : b % 10 === 0 ? 4 : -1)
+      : b < 10 ? (ones <= 9 ? 3 : -1)
+      : b % 10 === 0 ? 5
+      : ones <= 9 ? 6 : -1;
+    if (type >= 0) candidates[type].push({a, b, type});
+  }
+}
+function shuffled(items) {
+  const result = [...items];
+  for (let i = result.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [result[i], result[j]] = [result[j], result[i]];
+  }
+  return result;
+}
+function makeRound(stage) {
+  if (stage < 7) return shuffled(candidates[stage]).slice(0, 5);
+  return shuffled(candidates).slice(0, 5).map(pool => pool[Math.floor(Math.random() * pool.length)]);
+}
+const app = document.querySelector('#app');
+const leave = document.querySelector('#leave');
+const completed = new Set();
+let sound = false;
+let audio;
+let screen = 'start';
+let round;
+let drag;
+let suppressClick = false;
+const current = () => round.problems[round.index];
+const theme = stage => '--accent:' + stage[3] + ';--tint:' + stage[4];
+function rainbow() {
+  return '<svg class="rainbow" viewBox="0 0 320 160" aria-hidden="true">' +
+    ['#ea7485','#f1a46e','#f3cb65','#75bd91','#72a9eb','#8185d3','#b48ad5'].map((color,i) => {
+      const r = 143 - i * 17;
+      return `<path d="M ${160-r} 151 a ${r} ${r} 0 0 1 ${r*2} 0" fill="none" stroke="${color}" stroke-width="15" stroke-linecap="round"/>`;
+    }).join('') + '</svg>';
+}
+function show(name, html, focus = true) {
+  screen = name;
+  app.innerHTML = html;
+  if (focus) app.querySelector('h1')?.focus();
+}
+function playSound() {
+  if (!sound) return;
+  try {
+    audio ??= new AudioContext();
+    if (audio.state === 'suspended') audio.resume().catch(() => {});
+    const now = audio.currentTime;
+    [523.25, 659.25].forEach((frequency,i) => {
+      const tone = audio.createOscillator();
+      const volume = audio.createGain();
+      const time = now + i * .09;
+      tone.frequency.value = frequency;
+      volume.gain.setValueAtTime(.001, time);
+      volume.gain.exponentialRampToValueAtTime(.075, time + .02);
+      volume.gain.exponentialRampToValueAtTime(.001, time + .16);
+      tone.connect(volume).connect(audio.destination);
+      tone.start(time);
+      tone.stop(time + .17);
+    });
+  } catch { /* Learning remains available when audio is unavailable. */ }
+}
+function start() {
+  show('start', `<section class="surface welcome">
+    <div class="welcome-copy">
+      <h1 tabindex="-1"><span>알록달록 무지개</span> 덧셈 여행</h1>
+      <p>덧셈을 풀고 무지개 색을 모아요!</p>
+      <div class="actions"><button class="primary" data-action="select">시작하기</button>
+      <button data-action="sound" aria-pressed="${sound}">효과음 ${sound ? '켜짐' : '꺼짐'}</button></div>
+    </div>
+    <img class="welcome-art" src="addition-balloon-puppy.png" width="736" height="1104"
+      alt="강아지가 숫자 8이 적힌 바구니에서 손을 흔들어요. 풍선에는 답이 8이 되는 덧셈식이 적혀 있어요.">
+  </section>`, false);
+}
+function selection() {
+  round = undefined;
+  show('select', `<header class="top"><div><h1 tabindex="-1">어떤 덧셈을 풀까요?</h1>
+    <p class="subtitle">원하는 단계부터 시작해요.</p></div>
+    <button data-action="start">처음 화면</button></header>
+    <section class="surface collection" aria-label="무지개 진행 상태">
+      <strong>모은 색 ${[...completed].filter(i => i < 7).length}/7 · 종합 복습 ${completed.has(7) ? '완료' : '아직'}</strong>
+      <div class="chips">${stages.slice(0,7).map((stage,i) => `<span class="chip ${completed.has(i) ? 'earned' : ''}" style="${theme(stage)}">
+        ${completed.has(i) ? '✓' : '○'} ${stage[2]}</span>`).join('')}</div>
+    </section>
+    <section class="stages" aria-label="덧셈 단계">${stages.map((stage,i) => `<button class="stage" style="${theme(stage)}" data-action="stage" data-stage="${i}">
+      <small>${i+1}단계 · ${completed.has(i) ? '✓ 완료' : '연습 가능'}</small>
+      <strong>${stage[0]}</strong><span>${stage[1]}</span></button>`).join('')}</section>`);
+}
+function begin(stage) {
+  round = {stage, problems: makeRound(stage), index: 0, stars: 0};
+  problem();
+}
+function problem() {
+  Object.assign(round, {answer: '', errors: 0, solved: false, helpOpen: false, moves: []});
+  const {a,b} = current();
+  show('problem', `<header class="top"><h1 tabindex="-1">${round.stage+1}단계 · ${stages[round.stage][0]}</h1>
+    <button data-action="home" aria-label="홈, 단계 선택으로 돌아가기">⌂ 홈</button></header>
+    <div class="play-grid"><section class="surface problem" aria-label="덧셈 문제">
+      <div class="progress"><strong>문제 ${round.index+1}/5</strong><span id="stars" class="stars" role="img"></span></div>
+      <div class="equation"><span>${a} + ${b} =</span><output id="answer" aria-label="입력한 답"></output></div>
+      <button data-action="help" aria-controls="help" aria-expanded="false">도와줘!</button>
+      <p class="feedback" id="feedback" role="status"></p>
+      <div class="keypad" aria-label="숫자 키패드">
+        ${[1,2,3,4,5,6,7,8,9].map(n => `<button data-action="digit" data-digit="${n}">${n}</button>`).join('')}
+        <button class="word" data-action="erase">지우기</button><button data-action="digit" data-digit="0">0</button>
+        <button class="word primary" data-action="check">확인</button>
+      </div>
+      <button id="next" class="primary" data-action="next" hidden>${round.index === 4 ? '결과 보기' : '다음 문제'}</button>
+    </section><section id="help" class="surface" aria-labelledby="help-heading" hidden>
+      <div class="help-title"><h2 id="help-heading">수 모형</h2><button data-action="help-close" aria-label="수 모형 닫기">닫기</button></div>
+      <p class="caption">모형을 눌러 옮기거나 알맞은 칸으로 끌어 보세요.</p>
+      <div id="models"></div>
+    </section></div>`);
+  updateAnswer();
+}
+function updateAnswer() {
+  document.querySelector('#answer').textContent = round.answer;
+  const stars = document.querySelector('#stars');
+  stars.textContent = '★'.repeat(round.stars) + '☆'.repeat(5 - round.stars);
+  stars.setAttribute('aria-label', `별 5개 중 ${round.stars}개`);
+  for (const button of app.querySelectorAll('[data-action="digit"]')) button.disabled = round.solved;
+  app.querySelector('[data-action="erase"]').disabled = round.solved || !round.answer;
+  app.querySelector('[data-action="check"]').disabled = round.solved || !round.answer;
+}
+function setHelp(open) {
+  round.helpOpen = open;
+  document.querySelector('#help').hidden = !open;
+  const trigger = app.querySelector('[data-action="help"]');
+  trigger.setAttribute('aria-expanded', String(open));
+  if (open) {
+    renderModels();
+    if (matchMedia('(max-width: 670px)').matches) document.querySelector('#help').scrollIntoView({block: 'start'});
+  } else trigger.focus();
+}
+function counts() {
+  const {a,b} = current();
+  return {base: {ten: Math.floor(a / 10), one: a % 10}, supply: {ten: Math.floor(b / 10), one: b % 10},
+    added: {ten: round.moves.filter(kind => kind === 'ten').length, one: round.moves.filter(kind => kind === 'one').length}};
+}
+function piece(kind, added = false) {
+  return `<span aria-hidden="true" class="${kind === 'ten' ? 'rod' : 'unit'}${added ? ' added' : ''}"></span>`;
+}
+function renderModels() {
+  const {type} = current();
+  const {base,supply,added} = counts();
+  const kinds = type < 2 ? ['one'] : ['ten','one'];
+  const total = (base.ten + added.ten) * 10 + base.one + added.one;
+  const allMoved = added.ten === supply.ten && added.one === supply.one;
+  const label = kind => kind === 'ten' ? '십 모형' : '일 모형';
+  const regions = kinds.map(kind => {
+    const pieces = type === 1 ? Array.from({length: 10}, (_,i) =>
+      `<div class="cell">${i < base.one ? piece(kind) : i < total ? piece(kind,true) : ''}</div>`).join('')
+      : piece(kind).repeat(base[kind]) + piece(kind,true).repeat(added[kind]);
+    return `<div class="model-area" data-drop="${kind}"><strong>${type === 1 ? '10칸 틀' : kind === 'ten' ? '십의 자리' : type === 0 ? '합치는 곳' : '일의 자리'}</strong>
+      <div class="pieces ${type === 1 ? 'ten-frame' : ''}">${pieces}</div></div>`;
+  }).join('');
+  const buttons = kinds.map(kind => Array.from({length: supply[kind] - added[kind]}, (_,i) =>
+    `<button class="${kind === 'ten' ? 'rod-button' : ''}" data-action="move" data-kind="${kind}" aria-label="${label(kind)} ${i+1}개째 옮기기" draggable="false">${piece(kind,true)}</button>`).join('')).join('');
+  const explanation = type === 1 ? '낱개 10개가 10칸 틀을 가득 채웠어요!'
+    : type === 0 ? `낱개 ${base.one}개와 ${added.one}개를 합치면 ${total}개예요.`
+    : `십 모형 ${base.ten} + ${added.ten}개, 일 모형 ${base.one} + ${added.one}개를 합치면 ${(base.ten + added.ten) * 10} + ${base.one + added.one} = ${total}이에요.`;
+  document.querySelector('#models').innerHTML = `${regions}
+    <div class="model-area supply"><strong>옮길 모형</strong><div class="pieces">${buttons || '<span>모두 옮겼어요!</span>'}</div></div>
+    <div class="model-status" role="status"><p>${type >= 2 ? `십 모형 ${base.ten + added.ten}개 · ` : ''}일 모형 ${base.one + added.one}개 · 현재 수 <strong>${total}</strong></p>
+      ${allMoved ? `<p class="explanation">${explanation}</p>` : ''}</div>
+    <div class="help-controls"><button data-action="undo" ${round.moves.length ? '' : 'disabled'}>되돌리기</button>
+      <button data-action="reset-model" ${round.moves.length ? '' : 'disabled'}>모형 다시 하기</button></div>`;
+}
+function move(kind, focus) {
+  const {supply, added} = counts();
+  if (added[kind] >= supply[kind]) return;
+  round.moves.push(kind);
+  renderModels();
+  if (focus) (app.querySelector(`[data-kind="${kind}"]`) || app.querySelector('[data-action="move"], [data-action="undo"]'))?.focus();
+}
+function check() {
+  if (round.solved || !round.answer) return;
+  const {a,b} = current();
+  const feedback = document.querySelector('#feedback');
+  if (Number(round.answer) === a + b) {
+    round.solved = true;
+    round.stars++;
+    feedback.textContent = '참 잘했어요! 별을 하나 모았어요.';
+    feedback.classList.add('good');
+    const next = document.querySelector('#next');
+    next.hidden = false;
+    next.focus();
+    playSound();
+  } else {
+    round.errors++;
+    feedback.textContent = round.errors === 1 ? '괜찮아! 다시 생각해 보자.' : '수 모형으로 함께 알아볼까?';
+    if (round.errors >= 2 && !round.helpOpen) setHelp(true);
+  }
+  updateAnswer();
+}
+function finish() {
+  const stage = round.stage;
+  const first = !completed.has(stage);
+  completed.add(stage);
+  const final = first && completed.size === 8;
+  const color = stages[stage][2];
+  show('finish', `<section class="surface center" style="${theme(stages[stage])}">
+    ${final ? rainbow() : ''}
+    <span class="badge">${color ? `${color} ${first ? '색 획득' : '색 보유 중'}` : '종합 복습 완료'}</span>
+    <h1 tabindex="-1">${final ? '무지개를 완성했어요!' : '다섯 문제를 모두 풀었어요!'}</h1>
+    <p><span class="stars" aria-hidden="true">★★★★★</span><br>별 5개를 모았어요. ${final ? '모든 단계를 마친 것을 축하해요!' : '참 잘했어요!'}</p>
+    <div class="actions"><button data-action="repeat">다시 하기</button><button class="primary" data-action="select">단계 선택</button></div>
+  </section>`);
+}
+function editAnswer(digit) {
+  if (round.solved) return;
+  if (digit === undefined) round.answer = round.answer.slice(0,-1);
+  else if (round.answer.length < 2) round.answer += digit;
+  updateAnswer();
+}
+app.addEventListener('click', event => {
+  const button = event.target.closest('[data-action]');
+  if (!button) return;
+  const {action,stage,digit,kind} = button.dataset;
+  switch (action) {
+    case 'start': start(); break;
+    case 'sound':
+      sound = !sound;
+      button.textContent = '효과음 ' + (sound ? '켜짐' : '꺼짐');
+      button.setAttribute('aria-pressed', String(sound));
+      break;
+    case 'select': selection(); break;
+    case 'stage': begin(Number(stage)); break;
+    case 'repeat': begin(round.stage); break;
+    case 'home': leave.returnValue = 'stay'; leave.showModal(); break;
+    case 'digit': editAnswer(digit); break;
+    case 'erase': editAnswer(); break;
+    case 'check': check(); break;
+    case 'help': setHelp(!round.helpOpen); break;
+    case 'help-close': setHelp(false); break;
+    case 'move': if (!suppressClick) move(kind, event.detail === 0); break;
+    case 'undo':
+    case 'reset-model':
+      if (action === 'undo') round.moves.pop();
+      else round.moves.length = 0;
+      renderModels();
+      (app.querySelector(`[data-action="${action}"]:enabled`) || app.querySelector('[data-action="move"]'))?.focus();
+      break;
+    case 'next':
+      if (!round.solved) break;
+      if (round.index === 4) finish();
+      else { round.index++; problem(); }
+      break;
+  }
+});
+leave.addEventListener('close', () => { if (leave.returnValue === 'leave') selection(); });
+document.addEventListener('keydown', event => {
+  if (screen !== 'problem' || leave.open || event.ctrlKey || event.metaKey || event.altKey) return;
+  if (/^[0-9]$/.test(event.key)) editAnswer(event.key);
+  else if (event.key === 'Backspace') editAnswer();
+  else if (event.key === 'Enter' && !event.target.closest('button')) check();
+  else return;
+  event.preventDefault();
+});
+app.addEventListener('pointerdown', event => {
+  const button = event.target.closest('[data-action="move"]');
+  if (!button || !event.isPrimary || event.button !== 0) return;
+  drag = {button, id: event.pointerId, kind: button.dataset.kind, x: event.clientX, y: event.clientY};
+  button.setPointerCapture(event.pointerId);
+});
+app.addEventListener('pointermove', event => {
+  if (!drag || drag.id !== event.pointerId) return;
+  if (!drag.ghost) {
+    if (Math.hypot(event.clientX - drag.x, event.clientY - drag.y) < 8) return;
+    drag.ghost = document.createElement('div');
+    drag.ghost.className = 'ghost';
+    drag.ghost.innerHTML = piece(drag.kind,true);
+    document.body.append(drag.ghost);
+  }
+  drag.ghost.style.left = event.clientX + 'px';
+  drag.ghost.style.top = event.clientY + 'px';
+  const target = document.elementFromPoint(event.clientX,event.clientY)?.closest('[data-drop]');
+  app.querySelectorAll('[data-drop]').forEach(region =>
+    region.classList.toggle('drag-over', region === target && region.dataset.drop === drag.kind));
+});
+function endDrag(event) {
+  if (!drag || drag.id !== event.pointerId) return;
+  const {ghost,kind} = drag;
+  drag = undefined;
+  if (!ghost) return;
+  ghost.remove();
+  app.querySelector('.drag-over')?.classList.remove('drag-over');
+  suppressClick = true;
+  setTimeout(() => { suppressClick = false; }, 0);
+  if (event.type === 'pointerup' && document.elementFromPoint(event.clientX,event.clientY)?.closest('[data-drop]')?.dataset.drop === kind) {
+    move(kind, false);
+  }
+}
+app.addEventListener('pointerup', endDrag);
+app.addEventListener('pointercancel', endDrag);
+app.addEventListener('lostpointercapture', endDrag);
+start();
+</script>
+</body>
+</html>
