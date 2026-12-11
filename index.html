@@ -43,14 +43,38 @@ h1,h2,p{margin:0} h1{font-size:clamp(25px,4vw,39px);line-height:1.22;letter-spac
 .collection{padding:14px 18px;margin-bottom:16px;display:grid;gap:8px}
 .chips{display:flex;gap:6px;flex-wrap:wrap}.chip{font-size:14px;border-radius:999px;background:#f3f3f9;padding:4px 9px}.chip.earned{background:var(--tint)}
 .stages{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.stage{text-align:left;display:grid;align-content:start;gap:8px;min-height:145px;border-top:5px solid var(--accent);padding:14px;background:linear-gradient(var(--tint),white 88%);box-shadow:0 4px 9px #4239710a}
-.stage strong{font-size:clamp(16px,2vw,20px)}.stage small{color:var(--muted);font-size:14px}
+.stage{text-align:left;display:grid;align-content:start;gap:8px;min-height:145px;border:1px solid var(--accent);border-top-width:6px;padding:14px;background:var(--tint);box-shadow:0 4px 0 color-mix(in srgb,var(--accent) 26%,transparent)}
+.stage:hover:not(:disabled){border-color:var(--accent);background:color-mix(in srgb,var(--tint) 82%,white);box-shadow:0 4px 0 var(--accent)}
+.stage strong{font-size:clamp(16px,2vw,20px);word-break:keep-all}
+.stage small{justify-self:start;padding:3px 8px;border-radius:999px;background:#ffffffa6;color:var(--ink);font-size:14px}
+.stage-example{display:flex;align-items:center;justify-content:space-between;gap:4px;min-width:0}
+.stage-animal{flex:none;width:clamp(50px,9vw,88px);aspect-ratio:1;background:url("stage-animals.png") no-repeat;background-size:400% 200%;background-position:var(--animal-x) var(--animal-y)}
+.stage[data-stage="7"],.stage[data-stage="7"]:hover:not(:disabled){
+  border-top-color:transparent;
+  background:linear-gradient(115deg,#ffe2e9,#fff3b0 38%,#c6f2e0 68%,#ebd9ff) padding-box,
+    linear-gradient(90deg,#e8506f,#ef8a29,#e8b416,#2d9a70,#4589df,#5a60c1,#9456ca) border-box;
+}
 .play-grid{display:grid;gap:14px;align-items:start}.play-grid:has(#help:not([hidden])){grid-template-columns:minmax(275px,.8fr) minmax(0,1.2fr)}
 .problem{padding:clamp(14px,3vw,28px);text-align:center;max-width:550px;width:100%;justify-self:center}
-.progress{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--muted)}
+.progress{text-align:left;color:var(--muted)}
+.problem-scene{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;column-gap:14px;margin:8px 0 12px}
+.problem-companion{position:relative;display:grid;justify-items:center;min-width:96px;border-radius:18px;background:var(--tint);padding:4px 8px}
+.problem-companion .stage-animal{width:clamp(56px,8vw,82px)}
+.problem-companion .stars{font-size:18px;letter-spacing:2px}
+.confetti{position:absolute;inset:0;pointer-events:none}
+.confetti span{position:absolute;left:50%;top:50%;width:8px;height:11px;border-radius:3px;background:var(--color);
+  animation:confetti-pop 650ms ease-out both}
+@keyframes confetti-pop{
+  from{opacity:0;transform:translate(-50%,-50%)}
+  15%{opacity:1}
+  75%{opacity:1}
+  to{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--spin))}
+}
+.companion-greeting{font-size:14px;color:var(--muted)}
 .stars{color:#a05b00;letter-spacing:3px;font-size:22px;white-space:nowrap}
-.equation{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.25em;font-size:clamp(30px,5vw,52px);font-weight:800;margin:14px 0 9px;font-variant-numeric:tabular-nums}
-#answer{display:inline-grid;place-items:center;min-width:2em;height:1.35em;border:2px solid #b4a8e9;background:#f7f4ff;border-radius:12px;color:#403187}
+.equation{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.25em;font-size:clamp(30px,5vw,52px);font-weight:800;font-variant-numeric:tabular-nums}
+#answer{width:2.2em;height:1.35em;min-height:48px;padding:0;border:2px solid #b4a8e9;background:#f7f4ff;border-radius:12px;color:#403187;font:inherit;text-align:center}
+#answer:focus-visible{outline:3px solid #3223a0;outline-offset:3px}
 .feedback{min-height:3em;margin:7px 0;color:#5d427e}.feedback.good{color:#246044}
 .keypad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
 .keypad button{padding:5px;min-height:52px;font-size:22px}.keypad .word{font-size:16px}
@@ -72,7 +96,7 @@ dialog{width:min(420px,calc(100% - 28px));color:var(--ink);padding:24px}dialog::
 @media(max-width:780px){.stages{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:670px){.play-grid:has(#help:not([hidden])){grid-template-columns:1fr}#help{grid-row:2}.top{align-items:flex-start}}
 @media(max-width:640px){.welcome{grid-template-columns:1fr;max-width:480px}.welcome-copy{text-align:center}.welcome .actions{justify-content:center}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.confetti{display:none}}
 </style>
 </head>
 <body>
@@ -88,13 +112,13 @@ dialog{width:min(420px,calc(100% - 28px));color:var(--ink);padding:24px}dialog::
 <script>
 'use strict';
 const stages = [
-  ['합이 9 이하', '3 + 5', '빨강', '#c34c61', '#ffedf0'],
-  ['10이 되는 덧셈', '6 + 4', '주황', '#bb692d', '#fff0e3'],
-  ['몇십 + 몇', '20 + 5', '노랑', '#a67914', '#fff5d6'],
-  ['몇십 몇 + 몇', '23 + 4', '초록', '#388165', '#e8f7ec'],
-  ['몇십 + 몇십', '20 + 30', '파랑', '#3a70bd', '#eaf4ff'],
-  ['몇십 몇 + 몇십', '23 + 30', '남색', '#5059a8', '#eeeeff'],
-  ['몇십 몇 + 몇십 몇', '23 + 14', '보라', '#8152a8', '#f5e9ff'],
+  ['합이 9 이하', '3 + 5', '빨강', '#d74765', '#ffdbe5'],
+  ['10이 되는 덧셈', '6 + 4', '주황', '#d66b20', '#ffdfbd'],
+  ['몇십 + 몇', '20 + 5', '노랑', '#bc880e', '#fff0a8'],
+  ['몇십 몇 + 몇', '23 + 4', '초록', '#248758', '#cbf2d3'],
+  ['몇십 + 몇십', '20 + 30', '파랑', '#2580c9', '#cfeaff'],
+  ['몇십 몇 + 몇십', '23 + 30', '남색', '#5659bf', '#dce0ff'],
+  ['몇십 몇 + 몇십 몇', '23 + 14', '보라', '#8e50be', '#eedaff'],
   ['종합 복습', '3 + 5, 23 + 14', '', '#6350a0', '#f0eaff']
 ];
 const candidates = Array.from({length: 7}, () => []);
@@ -133,6 +157,7 @@ let drag;
 let suppressClick = false;
 const current = () => round.problems[round.index];
 const theme = stage => '--accent:' + stage[3] + ';--tint:' + stage[4];
+const animalPosition = stage => `--animal-x:${(stage % 4) * 100 / 3}%;--animal-y:${stage < 4 ? 0 : 100}%`;
 function rainbow() {
   return '<svg class="rainbow" viewBox="0 0 320 160" aria-hidden="true">' +
     ['#ea7485','#f1a46e','#f3cb65','#75bd91','#72a9eb','#8185d3','#b48ad5'].map((color,i) => {
@@ -145,25 +170,46 @@ function show(name, html, focus = true) {
   app.innerHTML = html;
   if (focus) app.querySelector('h1')?.focus();
 }
-function playSound() {
+function playSound(correct = false) {
   if (!sound) return;
   try {
-    audio ??= new AudioContext();
+    const Audio = window.AudioContext || window.webkitAudioContext;
+    if (!Audio) return;
+    audio ??= new Audio();
     if (audio.state === 'suspended') audio.resume().catch(() => {});
     const now = audio.currentTime;
-    [523.25, 659.25].forEach((frequency,i) => {
+    const duration = correct ? .16 : .07;
+    (correct ? [523.25,659.25,783.99] : [440]).forEach((frequency,i) => {
       const tone = audio.createOscillator();
       const volume = audio.createGain();
       const time = now + i * .09;
       tone.frequency.value = frequency;
       volume.gain.setValueAtTime(.001, time);
-      volume.gain.exponentialRampToValueAtTime(.075, time + .02);
-      volume.gain.exponentialRampToValueAtTime(.001, time + .16);
+      volume.gain.exponentialRampToValueAtTime(correct ? .075 : .045, time + .015);
+      volume.gain.exponentialRampToValueAtTime(.001, time + duration);
       tone.connect(volume).connect(audio.destination);
       tone.start(time);
-      tone.stop(time + .17);
+      tone.stop(time + duration + .01);
     });
   } catch { /* Learning remains available when audio is unavailable. */ }
+}
+function celebrate() {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const burst = document.createElement('span');
+  burst.className = 'confetti';
+  burst.setAttribute('aria-hidden', 'true');
+  for (let i = 0; i < 14; i++) {
+    const angle = Math.PI * 2 * i / 14;
+    const distance = i % 2 ? 44 : 64;
+    const piece = document.createElement('span');
+    piece.style.setProperty('--x', Math.round(Math.cos(angle) * distance) + 'px');
+    piece.style.setProperty('--y', Math.round(Math.sin(angle) * distance) + 'px');
+    piece.style.setProperty('--spin', (i % 2 ? -200 : 240) + 'deg');
+    piece.style.setProperty('--color', stages[i % 7][3]);
+    burst.append(piece);
+  }
+  app.querySelector('.problem-companion').append(burst);
+  setTimeout(() => burst.remove(), 700);
 }
 function start() {
   show('start', `<section class="surface welcome">
@@ -187,9 +233,10 @@ function selection() {
       <div class="chips">${stages.slice(0,7).map((stage,i) => `<span class="chip ${completed.has(i) ? 'earned' : ''}" style="${theme(stage)}">
         ${completed.has(i) ? '✓' : '○'} ${stage[2]}</span>`).join('')}</div>
     </section>
-    <section class="stages" aria-label="덧셈 단계">${stages.map((stage,i) => `<button class="stage" style="${theme(stage)}" data-action="stage" data-stage="${i}">
+    <section class="stages" aria-label="덧셈 단계">${stages.map((stage,i) => `<button class="stage" style="${theme(stage)};${animalPosition(i)}" data-action="stage" data-stage="${i}">
       <small>${i+1}단계 · ${completed.has(i) ? '✓ 완료' : '연습 가능'}</small>
-      <strong>${stage[0]}</strong><span>${stage[1]}</span></button>`).join('')}</section>`);
+      <strong>${stage[0]}</strong><span class="stage-example"><span>${stage[1]}</span><span class="stage-animal" aria-hidden="true"></span></span>
+    </button>`).join('')}</section>`);
 }
 function begin(stage) {
   round = {stage, problems: makeRound(stage), index: 0, stars: 0};
@@ -197,12 +244,23 @@ function begin(stage) {
 }
 function problem() {
   Object.assign(round, {answer: '', errors: 0, solved: false, helpOpen: false, moves: []});
-  const {a,b} = current();
+  const {a,b,type} = current();
+  const stage = stages[round.stage];
+  const hint = type === 1 ? '빈칸에 낱개를 하나씩 옮겨 10칸을 채워 볼까?'
+    : b >= 10 ? '십 모형은 십의 자리로 옮겨 볼까?'
+    : '낱개를 하나씩 옮겨 볼까?';
   show('problem', `<header class="top"><h1 tabindex="-1">${round.stage+1}단계 · ${stages[round.stage][0]}</h1>
     <button data-action="home" aria-label="홈, 단계 선택으로 돌아가기">⌂ 홈</button></header>
-    <div class="play-grid"><section class="surface problem" aria-label="덧셈 문제">
-      <div class="progress"><strong>문제 ${round.index+1}/5</strong><span id="stars" class="stars" role="img"></span></div>
-      <div class="equation"><span>${a} + ${b} =</span><output id="answer" aria-label="입력한 답"></output></div>
+    <div class="play-grid"><section class="surface problem" style="${theme(stage)};${animalPosition(round.stage)}" aria-label="덧셈 문제">
+      <div class="progress"><strong>문제 ${round.index+1}/5</strong></div>
+      <div class="problem-scene">
+        <div class="equation"><span>${a} + ${b} =</span><input id="answer" type="text" inputmode="numeric" autocomplete="off" aria-label="답 입력, 숫자 두 자리까지"></div>
+        <div class="problem-companion">
+          <span class="stage-animal" aria-hidden="true"></span>
+          ${round.index === 0 ? '<p class="companion-greeting">같이 풀어 볼까?</p>' : ''}
+          <span id="stars" class="stars" role="img"></span>
+        </div>
+      </div>
       <button data-action="help" aria-controls="help" aria-expanded="false">도와줘!</button>
       <p class="feedback" id="feedback" role="status"></p>
       <div class="keypad" aria-label="숫자 키패드">
@@ -213,13 +271,16 @@ function problem() {
       <button id="next" class="primary" data-action="next" hidden>${round.index === 4 ? '결과 보기' : '다음 문제'}</button>
     </section><section id="help" class="surface" aria-labelledby="help-heading" hidden>
       <div class="help-title"><h2 id="help-heading">수 모형</h2><button data-action="help-close" aria-label="수 모형 닫기">닫기</button></div>
+      <p class="caption"><strong>${hint}</strong></p>
       <p class="caption">모형을 눌러 옮기거나 알맞은 칸으로 끌어 보세요.</p>
       <div id="models"></div>
     </section></div>`);
   updateAnswer();
 }
 function updateAnswer() {
-  document.querySelector('#answer').textContent = round.answer;
+  const answer = document.querySelector('#answer');
+  if (answer.value !== round.answer) answer.value = round.answer;
+  answer.readOnly = round.solved;
   const stars = document.querySelector('#stars');
   stars.textContent = '★'.repeat(round.stars) + '☆'.repeat(5 - round.stars);
   stars.setAttribute('aria-label', `별 5개 중 ${round.stars}개`);
@@ -290,7 +351,8 @@ function check() {
     const next = document.querySelector('#next');
     next.hidden = false;
     next.focus();
-    playSound();
+    playSound(true);
+    celebrate();
   } else {
     round.errors++;
     feedback.textContent = round.errors === 1 ? '괜찮아! 다시 생각해 보자.' : '수 모형으로 함께 알아볼까?';
@@ -320,14 +382,17 @@ function editAnswer(digit) {
 }
 app.addEventListener('click', event => {
   const button = event.target.closest('[data-action]');
-  if (!button) return;
+  if (!button || button.disabled) return;
   const {action,stage,digit,kind} = button.dataset;
+  if (action !== 'sound' && !(action === 'move' && suppressClick) &&
+      !(action === 'check' && Number(round.answer) === current().a + current().b)) playSound();
   switch (action) {
     case 'start': start(); break;
     case 'sound':
       sound = !sound;
       button.textContent = '효과음 ' + (sound ? '켜짐' : '꺼짐');
       button.setAttribute('aria-pressed', String(sound));
+      if (sound) playSound();
       break;
     case 'select': selection(); break;
     case 'stage': begin(Number(stage)); break;
@@ -354,8 +419,14 @@ app.addEventListener('click', event => {
   }
 });
 leave.addEventListener('close', () => { if (leave.returnValue === 'leave') selection(); });
+app.addEventListener('input', event => {
+  if (screen !== 'problem' || event.target.id !== 'answer') return;
+  if (!round.solved) round.answer = event.target.value.replace(/[^0-9]/g, '').slice(0, 2);
+  updateAnswer();
+});
 document.addEventListener('keydown', event => {
-  if (screen !== 'problem' || leave.open || event.ctrlKey || event.metaKey || event.altKey) return;
+  if (screen !== 'problem' || leave.open || event.isComposing || event.ctrlKey || event.metaKey || event.altKey) return;
+  if (event.target.id === 'answer' && event.key !== 'Enter') return;
   if (/^[0-9]$/.test(event.key)) editAnswer(event.key);
   else if (event.key === 'Backspace') editAnswer();
   else if (event.key === 'Enter' && !event.target.closest('button')) check();
